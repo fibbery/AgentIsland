@@ -173,8 +173,8 @@ protocol AgentProvider {
     func installHook() throws
     func uninstallHook()
 
-    // Event normalization
-    func parseEvent(_ rawEvent: HookEvent) -> AgentEvent
+    // Event normalization (returns nil if event is malformed or unrecognized)
+    func parseEvent(_ rawEvent: HookEvent) -> AgentEvent?
 
     // Usage tracking (optional)
     var usageService: UsageServiceProtocol? { get }
@@ -343,7 +343,8 @@ Dark theme matching the reference screenshots.
 ### Shortcut Settings (快捷键)
 
 **修饰键 (Modifier):**
-- Dropdown: Control (default) / Option / Command
+- Dropdown: Control (default) / Option
+- Note: Command is excluded to avoid conflicts with system shortcuts (Cmd+A, Cmd+N, Cmd+T, etc.)
 
 **全局快捷键 (Global):**
 - 切换面板: configurable, default ^G, with clear (⊗) button
@@ -366,8 +367,9 @@ Footer: "面板展开时生效。按住修饰键可在按钮上显示快捷键�
 
 ### About Settings (关于)
 
-Simplified to essentials:
-- 🚪 退出 AgentIsland — red text button, calls `NSApplication.shared.terminate(nil)`
+Simplified:
+- App version + build number (read-only text, e.g. "v1.0.0 (1)")
+- 退出 AgentIsland — red text button with exit icon, calls `NSApplication.shared.terminate(nil)`
 
 ---
 
@@ -390,31 +392,63 @@ Simplified to essentials:
 
 **Hook installation:**
 1. Write `agentisland-codex-hook.sh` to `~/.codex/hooks/`
-2. Update Codex hooks configuration
-3. Hook script: similar pattern — inject `"agent_type": "codex"`, send to socket
+2. Update `~/.codex/config.toml` (or `~/.codex/settings.json` depending on Codex version) — the hooks section uses the same JSON schema as Claude Code:
+   ```json
+   {
+     "hooks": {
+       "SessionStart": [{"hooks": [{"type": "command", "command": "~/.codex/hooks/agentisland-codex-hook.sh"}]}],
+       "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "~/.codex/hooks/agentisland-codex-hook.sh"}]}],
+       "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "~/.codex/hooks/agentisland-codex-hook.sh"}]}],
+       "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "~/.codex/hooks/agentisland-codex-hook.sh"}]}],
+       "Stop": [{"hooks": [{"type": "command", "command": "~/.codex/hooks/agentisland-codex-hook.sh"}]}]
+     }
+   }
+   ```
+3. Hook script: same pattern as Claude Code — inject `"agent_type": "codex"`, send to socket
 
-**Supported events:** SessionStart, PreToolUse, PostToolUse, UserPromptSubmit, Stop (Codex hooks mirror Claude Code's event structure)
+**Config directory:** `~/.codex/`
 
-**Usage service:** v1 shows session duration only. Future: integrate OpenAI API usage if available.
+**Settings file:** `~/.codex/config.toml` or `~/.codex/settings.json` (auto-detect at runtime; try settings.json first, fallback to config.toml)
 
-**Conversation parsing:** Read from Codex's conversation storage path.
+**Supported events:** SessionStart, PreToolUse, PostToolUse, UserPromptSubmit, Stop (Codex hooks mirror Claude Code's event structure per OpenAI docs)
+
+**Usage service:** v1 displays session duration only (elapsed time since SessionStart). The usage bar shows a timer instead of a progress bar for Codex sessions. Future: integrate OpenAI usage API if available.
+
+**Conversation parsing:** Codex stores conversations in `~/.codex/projects/<project-hash>/conversations/` as JSONL files (same format as Claude Code). The ConversationParser handles both agents identically.
 
 ### Hook Script Pattern
 
-Both hook scripts follow the same pattern:
+Both hook scripts follow the same pattern. Uses `osascript -l JavaScript` (JXA) instead of Python for zero external dependencies:
 
 ```bash
 #!/bin/bash
 # Read event JSON from stdin, inject agent_type, send to AgentIsland socket
 EVENT_JSON=$(cat)
-ENRICHED=$(echo "$EVENT_JSON" | /usr/bin/python3 -c "
-import sys, json
-event = json.load(sys.stdin)
-event['agent_type'] = 'AGENT_TYPE_HERE'
-print(json.dumps(event))
+ENRICHED=$(echo "$EVENT_JSON" | /usr/bin/osascript -l JavaScript -e "
+  var input = '';
+  while (true) {
+    try { var line = $.NSFileHandle.fileHandleWithStandardInput.availableData;
+      if (line.length === 0) break;
+      input += $.NSString.alloc.initWithDataEncoding(line, $.NSUTF8StringEncoding).js;
+    } catch(e) { break; }
+  }
+  var event = JSON.parse(input);
+  event.agent_type = 'AGENT_TYPE_HERE';
+  JSON.stringify(event);
 ")
 echo "$ENRICHED" | /usr/bin/nc -U /tmp/agentisland.sock 2>/dev/null
+exit 0
 ```
+
+**Fallback:** If JXA is too slow, a simpler approach uses `sed` for JSON injection:
+```bash
+#!/bin/bash
+EVENT_JSON=$(cat)
+ENRICHED=$(echo "$EVENT_JSON" | /usr/bin/sed 's/^{/{"agent_type":"AGENT_TYPE_HERE",/')
+echo "$ENRICHED" | /usr/bin/nc -U /tmp/agentisland.sock 2>/dev/null
+exit 0
+```
+The `sed` approach is preferred for performance (hook scripts must be fast to avoid blocking the agent).
 
 ---
 
@@ -464,7 +498,7 @@ Automatically mute sessions matching known health-check patterns:
 
 ```swift
 class GlobalHotkey {
-    var modifierKey: ModifierKey  // .control (default), .option, .command
+    var modifierKey: ModifierKey  // .control (default), .option
 
     // Global shortcuts (always active)
     var togglePanelKey: KeyCombo  // default: modifier + G
@@ -482,21 +516,207 @@ Shortcut hint overlay: When modifier key is held down while panel is expanded, s
 
 ---
 
-## IDE Extension: Cursor
+## Error Handling & Failure Modes
+
+| Scenario | Behavior |
+|----------|----------|
+| Socket file already exists on launch | Probe with `connect()`: if active listener → log warning and exit (another instance running). If stale → `unlink()` and recreate. (Same as notchi's `prepareSocketPathForBinding`) |
+| Hook script fails (nc unavailable) | Agent CLI ignores hook failure and continues. AgentIsland simply doesn't receive the event. No user-visible error. |
+| `settings.json` malformed or locked | Hook installer reads existing JSON, on parse failure backs up the file as `settings.json.bak` and writes a new hooks-only section. On file lock, retry once after 100ms, then log warning. |
+| Keychain access denied (no OAuth token) | Usage bar shows "Not Connected" status. Retry on next poll interval. |
+| Conversation JSONL file corrupted | Parser skips malformed lines (try/catch per line). Log warning for unparseable lines. |
+| Conversation file being written concurrently | Read from last known position to EOF. If partial JSON at end, keep position and retry on next sync. (Same incremental approach as notchi's ConversationParser) |
+| Cursor CLI not installed | `CursorExtensionManager.isInstalled` returns `.notAvailable`. Settings UI shows "Cursor 未安装" with grayed-out install button. |
+| Agent config directory doesn't exist | `isHookInstalled` returns false. Install button creates the directory. If agent CLI not installed, show "未安装" status. |
+| AgentIsland crash (stale socket) | On next launch, `prepareSocketPathForBinding` detects stale socket and cleans up. |
+
+---
+
+## Socket Security
+
+- **Socket path:** `/tmp/agentisland.sock` (same /tmp/ convention as notchi for simplicity)
+- **File permissions:** Set to `0700` after bind (user-only access)
+- **Input validation:**
+  - Maximum payload size: 64KB per connection. Drop connections exceeding this.
+  - JSON must decode to `HookEvent` struct. Invalid JSON is logged and dropped.
+  - `agentType` must match a known `AgentType` enum value. Unknown types are logged and dropped.
+  - `sessionId` must be non-empty string. Events without sessionId are dropped.
+- **Connection handling:** Each client connection has a 500ms read timeout (same as notchi). No rate limiting needed as hook scripts are inherently rate-limited by agent activity.
+
+---
+
+## State Machine
+
+### State Transition Diagram
+
+```
+                    SessionStart
+                        │
+                        ▼
+                    ┌───────┐
+         ┌─────────│ idle  │◄──────── Stop / done
+         │         └───┬───┘          (5min timeout)
+         │             │                    ▲
+         │     UserPromptSubmit             │
+         │     PreToolUse                   │
+         │             │              ┌─────┴─────┐
+         │             ▼              │  sleeping  │
+         │         ┌────────┐         └───────────┘
+         │         │working │              ▲
+         │         └───┬────┘              │
+         │             │            (300s no activity)
+         │             │                   │
+         │    ┌────────┼──────────┐        │
+         │    │        │          │        │
+         │    ▼        ▼          ▼        │
+         │ waiting  compacting   idle──────┘
+         │ (question) (PreCompact)
+         │    │        │
+         │    └────────┘
+         │         │
+         │    (next event)──► working
+         │
+    SessionEnd
+         │
+         ▼
+    (session removed)
+```
+
+### States
+
+| State | Trigger | Description |
+|-------|---------|-------------|
+| idle | Stop event, or done status | Agent waiting for user input |
+| working | UserPromptSubmit, PreToolUse | Agent actively processing |
+| sleeping | 300s inactivity timer | Session idle for 5 minutes |
+| compacting | PreCompact event | Context window being compressed |
+| waiting | PermissionRequest, or question detected | Waiting for user approval or answer |
+
+### Emotion (optional, Claude Code only)
+
+If emotion analysis is enabled via API key: neutral, happy, sad, sob. Applied as visual modifier to sprite animation. Codex sessions always use neutral emotion.
+
+---
+
+## Pin & Mute Buttons
+
+### Pin Button
+- **Purpose:** Keep panel expanded even when mouse leaves the notch area
+- **Scope:** Per-expansion state (not persisted). Resets when panel is manually closed via ✕ or ESC.
+- **Effect:** When pinned, `mouseLeaveCollapse` behavior is bypassed. Smart suppress and fullscreen hide still apply.
+- **Visual:** `pin` SF Symbol when unpinned, `pin.fill` when pinned.
+
+### Mute Button
+- **Purpose:** Quick toggle for all sounds from the panel header
+- **Scope:** Toggles the global `soundEnabled` setting. Persisted.
+- **Effect:** Same as toggling "启用音效" in Sound settings.
+- **Visual:** `bell` SF Symbol when unmuted, `bell.slash` when muted.
+
+---
+
+## Multi-Session UI Behavior
+
+### Session List (2+ sessions)
+When multiple sessions are active, the expanded panel shows a **master-detail layout**:
+- Session list replaces the activity area
+- Each row: sprite icon + project name + session number + agent badge + status + elapsed time
+- Clicking a row → enters single-session view showing that session's activity
+- Back button returns to session list
+
+### Session Switching
+- `↑↓` arrows cycle through sessions in the list (highlight moves)
+- `Enter` opens the highlighted session's activity view
+- When in single-session view, `↑↓` switches directly between sessions without returning to list
+
+### New Session While Viewing
+- When a new session starts, session count updates in the notch bar
+- If viewing another session's activity, no automatic switch (stay on current)
+- New session appears in session list with "new" animation
+
+### Visual Selection
+- Selected session's sprite has a blue glow on the grass island (opacity 0.7)
+- Hovered session's sprite has a lighter glow (opacity 0.3)
+
+### Cleanup
+- Sessions auto-dismiss 30s after SessionEnd if no user interaction
+- Maximum retained sessions: 20. Oldest ended sessions evicted first.
+
+---
+
+## Conversation Parser
 
 ### Purpose
-Allow "Jump to Terminal" (^T) to activate the correct terminal tab in Cursor IDE where the agent is running.
+Reads agent conversation files to extract activity feed content for the expanded panel.
 
-### Implementation
+### Input
+JSONL files at:
+- Claude Code: `~/.claude/projects/<sha256(cwd)>/conversations/<session_id>.jsonl`
+- Codex: `~/.codex/projects/<sha256(cwd)>/conversations/<session_id>.jsonl`
+
+### Incremental Parsing
+1. On UserPromptSubmit, mark current file position (EOF)
+2. On PostToolUse or Stop, read from marked position to new EOF
+3. Parse each line as JSON, extract:
+   - `role: "assistant"` messages → AssistantTextRowView
+   - `tool_use` entries → ActivityRowView (with tool name, arguments)
+   - `tool_result` entries → update corresponding ActivityRowView status
+4. For Edit/Write tool calls, extract `old_string`/`new_string` from tool_input → CodeDiffView
+5. For Agent/subagent tool calls → SubagentListView entries
+
+### File Watching
+Use `DispatchSource.makeFileSystemObjectSource` with `.write` + `.extend` event masks to detect conversation file changes in real-time (same approach as notchi).
+
+### Concurrency
+- File reading happens on a background queue
+- Parsed results are dispatched to @MainActor for UI updates
+- Partial JSON at file end is retained; position is not advanced past incomplete data
+
+---
+
+## App Lifecycle
+
+### Launch
+1. `NSApplication.setActivationPolicy(.accessory)` — no dock icon
+2. `ScreenSelector.refreshScreens()` — find notch screen
+3. Setup NotchPanel window
+4. `SocketServer.start()` — begin listening
+5. `AgentRegistry.installAllHooks()` — install hooks for enabled agents
+6. Start usage polling for agents that support it
+7. Register global hotkey
+
+### Active Session Recovery
+AgentIsland does not attempt to discover pre-existing sessions on launch. Sessions are only tracked from SessionStart events received while the app is running. This is the same behavior as notchi.
+
+### Shutdown
+1. `AgentRegistry.uninstallAllHooks()` is NOT called — hooks remain installed so they work on next launch
+2. `SocketServer.stop()` — close socket and unlink file
+3. Unregister global hotkey
+4. `NSApplication.terminate()`
+
+### Crash Recovery
+- Stale socket file: Detected and cleaned on next launch (see Error Handling)
+- Hook scripts: Remain installed, will fail silently until AgentIsland restarts
+
+---
+
+## IDE Extension: Cursor (Revised)
+
+### Communication Mechanism
+Instead of `cursor --command` (which doesn't exist), use a **custom URI scheme**:
+
+```
+cursor://agentisland/jumpToTerminal?pid=12345&tty=/dev/ttys003
+```
+
+The Cursor extension registers a URI handler and focuses the matching terminal.
+
+### Extension Implementation
 1. **VS Code Extension** (`AgentIsland-Cursor/`):
-   - Registers a command `agentisland.jumpToTerminal`
-   - Accepts a terminal name or PID parameter
-   - Finds and focuses the matching terminal tab
+   - Registers URI handler: `vscode.window.registerUriHandler`
+   - On `jumpToTerminal` path: searches all terminals for matching PID/TTY
+   - Focuses the matched terminal tab
 
-2. **Communication**: AgentIsland sends commands via `code` CLI:
-   ```
-   cursor --command agentisland.jumpToTerminal --args '{"pid": 12345}'
-   ```
+2. **AgentIsland side**: Opens URI via `NSWorkspace.shared.open(url)`
 
 3. **Install/Uninstall**: Managed by `CursorExtensionManager.swift`:
    - Install: `cursor --install-extension /path/to/agentisland-cursor.vsix`
