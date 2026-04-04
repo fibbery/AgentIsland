@@ -20,6 +20,7 @@ targets:
       - path: AgentIsland
         excludes:
           - "Resources/hook-scripts/**"
+          - "Resources/SPRITE_ASSETS_TODO.md"
     resources:
       - path: AgentIsland/Assets.xcassets
       - path: AgentIsland/Resources/hook-scripts

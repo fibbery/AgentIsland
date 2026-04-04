@@ -1,21 +1,8 @@
 # Xcode
-xcuserdata/
-*.xcuserstate
-*.xcscmblueprint
-*.xccheckout
+AgentIsland.xcodeproj/
 DerivedData/
-build/
-
-# Swift Package Manager
+*.xcworkspace
+xcuserdata/
 .build/
 .swiftpm/
-Package.resolved
-
-# macOS
-.DS_Store
-*.swp
-*~
-
-# IDE
-*.idea/
-*.vscode/
+.claude/settings.local.json
