@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 protocol UsageServiceProtocol: AnyObject {
     var currentUsage: UsageData? { get }
     var isLoading: Bool { get }
@@ -27,6 +28,7 @@ struct UsageData {
     var percentage: Double { total > 0 ? used / total : 0 }
 }
 
+@MainActor
 protocol AgentProvider: AnyObject {
     var agentType: AgentType { get }
     var displayName: String { get }

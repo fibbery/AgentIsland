@@ -233,4 +233,24 @@ struct AppSettings {
         get { KeychainManager.getAnthropicApiKey(allowInteraction: true) }
         set { KeychainManager.setAnthropicApiKey(newValue) }
     }
+
+    // MARK: - Claude Usage Recovery
+
+    private static let claudeUsageRecoverySnapshotKey = "claudeUsageRecoverySnapshot"
+
+    static var claudeUsageRecoverySnapshot: ClaudeUsageRecoverySnapshot? {
+        get {
+            guard let data = UserDefaults.standard.data(forKey: claudeUsageRecoverySnapshotKey) else {
+                return nil
+            }
+            return try? JSONDecoder().decode(ClaudeUsageRecoverySnapshot.self, from: data)
+        }
+        set {
+            if let newValue, let data = try? JSONEncoder().encode(newValue) {
+                UserDefaults.standard.set(data, forKey: claudeUsageRecoverySnapshotKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: claudeUsageRecoverySnapshotKey)
+            }
+        }
+    }
 }
