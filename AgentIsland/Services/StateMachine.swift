@@ -66,14 +66,11 @@ final class AgentStateMachine {
 
         case .preToolUse:
             if event.isDone {
-                // TODO: SoundService - play notification sound
-                // SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
+                SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
             }
 
         case .permissionRequest:
-            // TODO: SoundService - play notification sound
-            // SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
-            break
+            SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
 
         case .postToolUse:
             scheduleFileSync(sessionKey: sessionKey, sessionId: event.sessionId, cwd: event.cwd)
@@ -82,8 +79,7 @@ final class AgentStateMachine {
             handleClaudeUsageResumeTrigger(.sessionStart)
 
         case .stop:
-            // TODO: SoundService - play notification sound
-            // SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
+            SoundService.shared.playNotificationSound(sessionId: sessionKey, isInteractive: session.isInteractive)
             stopFileWatcher(sessionKey: sessionKey)
             scheduleFileSync(sessionKey: sessionKey, sessionId: event.sessionId, cwd: event.cwd)
 
@@ -94,8 +90,7 @@ final class AgentStateMachine {
             stopFileWatcher(sessionKey: sessionKey)
             pendingSyncTasks.removeValue(forKey: sessionKey)?.cancel()
             pendingPositionMarks.removeValue(forKey: sessionKey)?.cancel()
-            // TODO: SoundService - clear cooldown
-            // SoundService.shared.clearCooldown(for: sessionKey)
+            SoundService.shared.clearCooldown(for: sessionKey)
             // TODO: ConversationParser - reset state
             // Task { await ConversationParser.shared.resetState(for: event.sessionId) }
             if sessionStore.activeSessionCount == 0 {
