@@ -14,6 +14,7 @@ let package = Package(
                 "Assets.xcassets",
                 "AgentIsland.entitlements",
                 "Resources/hook-scripts",
+                "Resources/SPRITE_ASSETS_TODO.md",
             ]
         )
     ]
