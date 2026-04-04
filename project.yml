@@ -1,0 +1,42 @@
+name: AgentIsland
+options:
+  bundleIdPrefix: com.agentisland
+  deploymentTarget:
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+targets:
+  AgentIsland:
+    type: application
+    platform: macOS
+    sources:
+      - path: AgentIsland
+        excludes:
+          - "Resources/hook-scripts/**"
+    resources:
+      - path: AgentIsland/Assets.xcassets
+      - path: AgentIsland/Resources/hook-scripts
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.agentisland.app
+        PRODUCT_NAME: AgentIsland
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: AgentIsland/AgentIsland.entitlements
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: false
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: "YES"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        SWIFT_STRICT_CONCURRENCY: complete

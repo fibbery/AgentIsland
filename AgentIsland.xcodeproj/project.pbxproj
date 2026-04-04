@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		216EDF5D3B482F2AE2447858 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83C383C480534C59569EC0D5 /* Assets.xcassets */; };
+		284E80F870C35C6C1BE41B88 /* CodexPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36ADE228C4D7348904693A56 /* CodexPlaceholder.swift */; };
+		30A6C041477F8D5AC3851B0E /* AgentIslandApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71601842DA048F4327771255 /* AgentIslandApp.swift */; };
+		3F99703F097280CB141F8B65 /* SettingsPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A4ACD1604FAA11C799C800 /* SettingsPlaceholder.swift */; };
+		422864BCDCA28E3215A5DBCE /* ServicesPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C878DE3E6B1B45D0EA17DC /* ServicesPlaceholder.swift */; };
+		6B1D861E1F39356439817FF2 /* ClaudeCodePlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02F90560E3B61CC6BAAF0EA6 /* ClaudeCodePlaceholder.swift */; };
+		9209A71A67F261B352F9DD58 /* SettingsComponentsPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD3ECCE92EA3E6533357CB4 /* SettingsComponentsPlaceholder.swift */; };
+		93A4AADD37318B8028A73B25 /* CorePlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F28594AC8C638DCDC35BE2F /* CorePlaceholder.swift */; };
+		9438F60352C82D72F8EFF056 /* AgentProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96EC0F08BADEEBCA7D63570C /* AgentProtocol.swift */; };
+		A5C9958DAA2A1B24EFD0928E /* NotchPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FE48A25B026AB7E3247088 /* NotchPlaceholder.swift */; };
+		A82BB3B34C549A001481F47A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D203526EE237D596F92A2BB /* AppDelegate.swift */; };
+		C70301844CAA8E1EA2C7D59E /* ModelsPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2832218207EF8090A2B8D0 /* ModelsPlaceholder.swift */; };
+		E29584FC135427C756D4E2DB /* NotchComponentsPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFD8D605255AA1BE525231A /* NotchComponentsPlaceholder.swift */; };
+		F690EF083E0377AA8ADDB580 /* IDEPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225E11BFB0E292D0EDCB77A3 /* IDEPlaceholder.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02F90560E3B61CC6BAAF0EA6 /* ClaudeCodePlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeCodePlaceholder.swift; sourceTree = "<group>"; };
+		225E11BFB0E292D0EDCB77A3 /* IDEPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDEPlaceholder.swift; sourceTree = "<group>"; };
+		36ADE228C4D7348904693A56 /* CodexPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexPlaceholder.swift; sourceTree = "<group>"; };
+		3C2832218207EF8090A2B8D0 /* ModelsPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsPlaceholder.swift; sourceTree = "<group>"; };
+		4AD3ECCE92EA3E6533357CB4 /* SettingsComponentsPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsComponentsPlaceholder.swift; sourceTree = "<group>"; };
+		50BF5D3C887DCC4E23E0FF32 /* AgentIsland.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AgentIsland.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F28594AC8C638DCDC35BE2F /* CorePlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePlaceholder.swift; sourceTree = "<group>"; };
+		71601842DA048F4327771255 /* AgentIslandApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentIslandApp.swift; sourceTree = "<group>"; };
+		79A4ACD1604FAA11C799C800 /* SettingsPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPlaceholder.swift; sourceTree = "<group>"; };
+		7D203526EE237D596F92A2BB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		83C383C480534C59569EC0D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		93C878DE3E6B1B45D0EA17DC /* ServicesPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesPlaceholder.swift; sourceTree = "<group>"; };
+		96EC0F08BADEEBCA7D63570C /* AgentProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentProtocol.swift; sourceTree = "<group>"; };
+		A5FE48A25B026AB7E3247088 /* NotchPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPlaceholder.swift; sourceTree = "<group>"; };
+		ADFD8D605255AA1BE525231A /* NotchComponentsPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchComponentsPlaceholder.swift; sourceTree = "<group>"; };
+		BEFB6B89E18B95ED9B1DEAD7 /* AgentIsland.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AgentIsland.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4AA39CDB38C93280A271CF3A /* ClaudeCode */ = {
+			isa = PBXGroup;
+			children = (
+				02F90560E3B61CC6BAAF0EA6 /* ClaudeCodePlaceholder.swift */,
+			);
+			path = ClaudeCode;
+			sourceTree = "<group>";
+		};
+		55EB12601B35EA27D45F6C93 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				ADFD8D605255AA1BE525231A /* NotchComponentsPlaceholder.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		5CC644623AFDDC5DD73591FB /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				93C878DE3E6B1B45D0EA17DC /* ServicesPlaceholder.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		850FF5A93C73E00E9246B3CA /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				79A4ACD1604FAA11C799C800 /* SettingsPlaceholder.swift */,
+				F14AA1841E8B65D8AE5FFCE1 /* Components */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		868020222C18B46BCB937177 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3C2832218207EF8090A2B8D0 /* ModelsPlaceholder.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8F24E489AC00DD4BF567A80B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AA2ECA7FD52CDF86C1A13856 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				6F28594AC8C638DCDC35BE2F /* CorePlaceholder.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		B1E5C498F785F6F5A170FE07 /* Codex */ = {
+			isa = PBXGroup;
+			children = (
+				36ADE228C4D7348904693A56 /* CodexPlaceholder.swift */,
+			);
+			path = Codex;
+			sourceTree = "<group>";
+		};
+		B84567CE01479D055900DF6F /* AgentIsland */ = {
+			isa = PBXGroup;
+			children = (
+				BEFB6B89E18B95ED9B1DEAD7 /* AgentIsland.entitlements */,
+				71601842DA048F4327771255 /* AgentIslandApp.swift */,
+				7D203526EE237D596F92A2BB /* AppDelegate.swift */,
+				83C383C480534C59569EC0D5 /* Assets.xcassets */,
+				C8E834678CD82A5252D56904 /* Agents */,
+				AA2ECA7FD52CDF86C1A13856 /* Core */,
+				DD486E5898BAE48AF97A262C /* IDE */,
+				868020222C18B46BCB937177 /* Models */,
+				D0926DCEAE0AD82B8CDA4FB1 /* Notch */,
+				8F24E489AC00DD4BF567A80B /* Resources */,
+				5CC644623AFDDC5DD73591FB /* Services */,
+				850FF5A93C73E00E9246B3CA /* Settings */,
+			);
+			path = AgentIsland;
+			sourceTree = "<group>";
+		};
+		C8E834678CD82A5252D56904 /* Agents */ = {
+			isa = PBXGroup;
+			children = (
+				96EC0F08BADEEBCA7D63570C /* AgentProtocol.swift */,
+				4AA39CDB38C93280A271CF3A /* ClaudeCode */,
+				B1E5C498F785F6F5A170FE07 /* Codex */,
+			);
+			path = Agents;
+			sourceTree = "<group>";
+		};
+		D0926DCEAE0AD82B8CDA4FB1 /* Notch */ = {
+			isa = PBXGroup;
+			children = (
+				A5FE48A25B026AB7E3247088 /* NotchPlaceholder.swift */,
+				55EB12601B35EA27D45F6C93 /* Components */,
+			);
+			path = Notch;
+			sourceTree = "<group>";
+		};
+		DD486E5898BAE48AF97A262C /* IDE */ = {
+			isa = PBXGroup;
+			children = (
+				225E11BFB0E292D0EDCB77A3 /* IDEPlaceholder.swift */,
+			);
+			path = IDE;
+			sourceTree = "<group>";
+		};
+		E290F5150C6CDC4958E7A008 = {
+			isa = PBXGroup;
+			children = (
+				B84567CE01479D055900DF6F /* AgentIsland */,
+				EA8523DCD39C71B02A61F5BA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EA8523DCD39C71B02A61F5BA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				50BF5D3C887DCC4E23E0FF32 /* AgentIsland.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F14AA1841E8B65D8AE5FFCE1 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4AD3ECCE92EA3E6533357CB4 /* SettingsComponentsPlaceholder.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		11044322AE4BD61A28EC4D51 /* AgentIsland */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98EF6B4DF40E6EB5A19F0E35 /* Build configuration list for PBXNativeTarget "AgentIsland" */;
+			buildPhases = (
+				4D078461580402DF7D7643D4 /* Sources */,
+				E8E54E7D28E335B1143AB2CA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AgentIsland;
+			packageProductDependencies = (
+			);
+			productName = AgentIsland;
+			productReference = 50BF5D3C887DCC4E23E0FF32 /* AgentIsland.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BBD6C67CC52157E92ACD1802 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 65D24E8EEA9C12BCA97D211F /* Build configuration list for PBXProject "AgentIsland" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E290F5150C6CDC4958E7A008;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EA8523DCD39C71B02A61F5BA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				11044322AE4BD61A28EC4D51 /* AgentIsland */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E8E54E7D28E335B1143AB2CA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				216EDF5D3B482F2AE2447858 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4D078461580402DF7D7643D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30A6C041477F8D5AC3851B0E /* AgentIslandApp.swift in Sources */,
+				9438F60352C82D72F8EFF056 /* AgentProtocol.swift in Sources */,
+				A82BB3B34C549A001481F47A /* AppDelegate.swift in Sources */,
+				6B1D861E1F39356439817FF2 /* ClaudeCodePlaceholder.swift in Sources */,
+				284E80F870C35C6C1BE41B88 /* CodexPlaceholder.swift in Sources */,
+				93A4AADD37318B8028A73B25 /* CorePlaceholder.swift in Sources */,
+				F690EF083E0377AA8ADDB580 /* IDEPlaceholder.swift in Sources */,
+				C70301844CAA8E1EA2C7D59E /* ModelsPlaceholder.swift in Sources */,
+				E29584FC135427C756D4E2DB /* NotchComponentsPlaceholder.swift in Sources */,
+				A5C9958DAA2A1B24EFD0928E /* NotchPlaceholder.swift in Sources */,
+				422864BCDCA28E3215A5DBCE /* ServicesPlaceholder.swift in Sources */,
+				9209A71A67F261B352F9DD58 /* SettingsComponentsPlaceholder.swift in Sources */,
+				3F99703F097280CB141F8B65 /* SettingsPlaceholder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7A47575512BB2EE2B05FA613 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7F53CF29D26700F7431236D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A5ED686CCEB33DFD3268BE1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AgentIsland/AgentIsland.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentisland.app;
+				PRODUCT_NAME = AgentIsland;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		BD069D7BB48EF3C3D94F4176 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AgentIsland/AgentIsland.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.agentisland.app;
+				PRODUCT_NAME = AgentIsland;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		65D24E8EEA9C12BCA97D211F /* Build configuration list for PBXProject "AgentIsland" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7F53CF29D26700F7431236D7 /* Debug */,
+				7A47575512BB2EE2B05FA613 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98EF6B4DF40E6EB5A19F0E35 /* Build configuration list for PBXNativeTarget "AgentIsland" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD069D7BB48EF3C3D94F4176 /* Debug */,
+				A5ED686CCEB33DFD3268BE1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BBD6C67CC52157E92ACD1802 /* Project object */;
+}
