@@ -40,13 +40,14 @@ final class AgentStateMachine {
 
         switch event.eventType {
         case .userPromptSubmit:
-            // TODO: ConversationParser - mark current position
-            // pendingPositionMarks[sessionKey] = Task {
-            //     await ConversationParser.shared.markCurrentPosition(
-            //         sessionId: event.sessionId,
-            //         cwd: event.cwd
-            //     )
-            // }
+            if let filePath = resolveSessionFilePath(sessionKey: sessionKey, sessionId: event.sessionId, cwd: event.cwd) {
+                pendingPositionMarks[sessionKey] = Task {
+                    await ConversationParser.shared.markCurrentPosition(
+                        filePath: filePath,
+                        sessionId: event.sessionId
+                    )
+                }
+            }
 
             if session.isInteractive {
                 startFileWatcher(sessionKey: sessionKey, sessionId: event.sessionId, cwd: event.cwd)
@@ -91,8 +92,7 @@ final class AgentStateMachine {
             pendingSyncTasks.removeValue(forKey: sessionKey)?.cancel()
             pendingPositionMarks.removeValue(forKey: sessionKey)?.cancel()
             SoundService.shared.clearCooldown(for: sessionKey)
-            // TODO: ConversationParser - reset state
-            // Task { await ConversationParser.shared.resetState(for: event.sessionId) }
+            Task { await ConversationParser.shared.resetState(for: event.sessionId) }
             if sessionStore.activeSessionCount == 0 {
                 logger.info("Global state: idle")
             }
@@ -116,47 +116,47 @@ final class AgentStateMachine {
             try? await Task.sleep(for: Self.syncDebounce)
             guard !Task.isCancelled else { return }
 
-            // TODO: ConversationParser integration
-            // let result = await ConversationParser.shared.parseIncremental(
-            //     sessionId: sessionId,
-            //     cwd: cwd
-            // )
-            //
-            // if !result.messages.isEmpty {
-            //     sessionStore.recordAssistantMessages(result.messages, for: sessionKey)
-            // }
-            //
-            // reconcileFileSyncResult(
-            //     result,
-            //     for: sessionKey,
-            //     hasActiveWatcher: fileWatchers[sessionKey] != nil
-            // )
+            if let filePath = resolveSessionFilePath(sessionKey: sessionKey, sessionId: sessionId, cwd: cwd) {
+                let result = await ConversationParser.shared.parseIncremental(
+                    filePath: filePath,
+                    sessionId: sessionId
+                )
+
+                if !result.messages.isEmpty {
+                    sessionStore.recordAssistantMessages(result.messages, for: sessionKey)
+                }
+
+                reconcileFileSyncResult(
+                    result,
+                    for: sessionKey,
+                    hasActiveWatcher: fileWatchers[sessionKey] != nil
+                )
+            }
 
             pendingSyncTasks.removeValue(forKey: sessionKey)
         }
     }
 
-    // TODO: Uncomment when ConversationParser and ParseResult are available
-    // func reconcileFileSyncResult(_ result: ParseResult, for sessionKey: String, hasActiveWatcher: Bool) {
-    //     guard let session = sessionStore.sessions[sessionKey] else { return }
-    //
-    //     if !result.messages.isEmpty,
-    //        session.isInteractive,
-    //        hasActiveWatcher,
-    //        session.task == .idle || session.task == .sleeping {
-    //         session.updateTask(.working)
-    //         session.updateProcessingState(isProcessing: true)
-    //     }
-    //
-    //     if result.interrupted && session.task == .working {
-    //         session.updateTask(.idle)
-    //         session.updateProcessingState(isProcessing: false)
-    //     } else if session.task == .waiting,
-    //               Date().timeIntervalSince(session.lastActivity) > Self.waitingClearGuard {
-    //         session.clearPendingQuestions()
-    //         session.updateTask(.working)
-    //     }
-    // }
+    func reconcileFileSyncResult(_ result: ParseResult, for sessionKey: String, hasActiveWatcher: Bool) {
+        guard let session = sessionStore.sessions[sessionKey] else { return }
+
+        if !result.messages.isEmpty,
+           session.isInteractive,
+           hasActiveWatcher,
+           session.task == .idle || session.task == .sleeping {
+            session.updateTask(.working)
+            session.updateProcessingState(isProcessing: true)
+        }
+
+        if result.interrupted && session.task == .working {
+            session.updateTask(.idle)
+            session.updateProcessingState(isProcessing: false)
+        } else if session.task == .waiting,
+                  Date().timeIntervalSince(session.lastActivity) > Self.waitingClearGuard {
+            session.clearPendingQuestions()
+            session.updateTask(.working)
+        }
+    }
 
     // MARK: - File Watching
 
@@ -217,6 +217,14 @@ final class AgentStateMachine {
     }
 
     // MARK: - Helpers
+
+    private func resolveSessionFilePath(sessionKey: String, sessionId: String, cwd: String) -> String? {
+        guard let agentType = agentTypeFromSessionKey(sessionKey),
+              let provider = AgentRegistry.shared.provider(for: agentType) else {
+            return nil
+        }
+        return provider.sessionFilePath(sessionId: sessionId, cwd: cwd)
+    }
 
     private func agentTypeFromSessionKey(_ key: String) -> AgentType? {
         for type in AgentType.allCases {
